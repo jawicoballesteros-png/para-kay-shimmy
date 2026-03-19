@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Lily Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:linear-gradient(#f6e9ff,#ffe6f0,#fff6d6);
+font-family:'Poppins',sans-serif;
+text-align:center;
+}
+
+/* screens */
+
+.screen{
+display:none;
+height:100vh;
+padding-top:60px;
+}
+
+.active{
+display:block;
+}
+
+/* headings */
+
+h1{
+font-family:'Playfair Display',serif;
+font-size:46px;
+color:#5b2a6e;
+margin-bottom:20px;
+}
+
+/* lily */
+
+.lily{
+width:320px;
+margin:auto;
+animation:sway 5s ease-in-out infinite;
+}
+
+.lilyLarge{
+width:360px;
+margin:auto;
+animation:sway 5s ease-in-out infinite;
+}
+
+@keyframes sway{
+0%{transform:rotate(-2deg)}
+50%{transform:rotate(2deg)}
+100%{transform:rotate(-2deg)}
+}
+
+/* buttons */
+
+button{
+margin-top:30px;
+padding:14px 30px;
+font-size:16px;
+border:none;
+background:#7a4ba0;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* envelope */
+
+.envelope{
+width:200px;
+height:130px;
+background:#f7c6d9;
+margin:120px auto 40px auto;
+position:relative;
+cursor:pointer;
+border-radius:6px;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:-65px;
+left:0;
+border-left:100px solid transparent;
+border-right:100px solid transparent;
+border-bottom:65px solid #f7c6d9;
+}
+
+/* letter */
+
+.letter{
+display:none;
+width:70%;
+max-width:800px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+font-size:18px;
+line-height:1.7;
+text-align:left;
+}
+
+/* moments */
+
+.moments{
+width:70%;
+margin:auto;
+margin-top:40px;
+}
+
+.moment{
+background:white;
+padding:18px;
+margin:15px 0;
+border-radius:10px;
+box-shadow:0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* lily meaning */
+
+.meaning{
+width:65%;
+margin:auto;
+margin-top:25px;
+font-size:18px;
+line-height:1.7;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- SCREEN 1 -->
+
+<div class="screen active" id="screen1">
+
+<h1>LILY</h1>
+
+<div class="lily">
+
+<svg viewBox="0 0 200 300">
+
+<ellipse cx="100" cy="60" rx="25" ry="40" fill="#f5a3c7"/>
+<ellipse cx="60" cy="100" rx="25" ry="40" fill="#f5a3c7" transform="rotate(-40 60 100)"/>
+<ellipse cx="140" cy="100" rx="25" ry="40" fill="#f5a3c7" transform="rotate(40 140 100)"/>
+<ellipse cx="80" cy="120" rx="25" ry="40" fill="#f9c1da"/>
+<ellipse cx="120" cy="120" rx="25" ry="40" fill="#f9c1da"/>
+
+<circle cx="100" cy="100" r="12" fill="gold"/>
+
+<rect x="95" y="120" width="10" height="120" fill="#2f8f5a"/>
+
+<ellipse cx="70" cy="180" rx="30" ry="12" fill="#48b179" transform="rotate(-30 70 180)"/>
+<ellipse cx="130" cy="210" rx="30" ry="12" fill="#48b179" transform="rotate(30 130 210)"/>
+
+</svg>
+
+</div>
+
+<button onclick="nextScreen(2)">Continue</button>
+
+</div>
+
+
+
+<!-- SCREEN 2 MUSIC -->
+
+<div class="screen" id="screen2">
+
+<h1>A SONG DEDICATED TO SOMEONE WHO IS WORTH IT</h1>
+
+<p>Play mo muna bago ka mag next.</p>
+
+<button onclick="playMusic()">Play Music</button>
+
+<br>
+
+<button onclick="nextScreen(3)">Next</button>
+
+</div>
+
+
+
+<!-- SCREEN 3 MOMENTS -->
+
+<div class="screen" id="screen3">
+
+<h1>10 THINGS I LIKE ABOUT YOU</h1>
+
+<div class="moments">
+
+<div class="moment">Family-oriented - You always put your family first and value your loved ones.</div>
+
+<div class="moment">God-fearing - Your faith guides you in life, and it’s inspiring to see.</div>
+
+<div class="moment">Responsible and capable - You know how to handle challenges calmly and wisely.</div>
+
+<div class="moment">Good with people - You treat others with respect and kindness.</div>
+
+<div class="moment">Great sense of humor - You can make anyone laugh, even on a bad day.</div>
+
+<div class="moment">Infectious laughter - Your loud, joyful laugh lights up the room.</div>
+
+<div class="moment">Independent - You handle your responsibilities and life on your own with confidence.</div>
+
+<div class="moment">How you make me feel safe - Being around you gives me comfort and peace.</div>
+
+<div class="moment">The way you care - You genuinely show love and concern for the people around you.</div>
+
+<div class="moment">Simply, you - Everything about you, from your personality to your heart, is something I truly admire and adore. You’re genuine, unique, and simply amazing just as you are..</div>
+
+</div>
+
+<button onclick="nextScreen(4)">Next</button>
+
+</div>
+
+
+
+<!-- SCREEN 4 LETTER -->
+
+<div class="screen" id="screen4">
+
+<h1>Simple Letter</h1>
+
+<p style="margin-top:10px; margin-bottom:40px; font-size:18px;">
+Click mo yung envelope
+</p>
+
+<div class="envelope" onclick="openLetter()"></div>
+
+<div class="letter" id="letter">
+
+<h2>To My Dearest Shimmy,</h2>
+
+<p>
+I just want to start by saying how proud I am of you—for finishing your exam and making it through the whole school year. 
+You worked so hard, and I hope you realize how amazing that is. 
+You really deserve to feel proud of yourself, and I want you to know I’ve always been cheering for you.
+</p>
+
+<p>
+I like you, and that hasn’t changed. From the very first time I told you how I feel, up until now, my feelings remain the same. 
+Even when my actions might make it seem otherwise, please know that what I feel for you is real and genuine.
+</p>
+
+<p>
+Everything I do for you comes from a place of sincerity. I like you truly, not just as a friend, and being around you inspires me to be better. 
+I sometimes struggle to show my feelings the right way, but I hope you can see that my intentions are always honest and I hope our closeness will never change.
+</p>
+
+<p>
+Even when you tease me or get a little grumpy, just being around you makes me feel safe. Your presence gives me comfort and peace, and I wouldn’t trade that for anything. 
+Simply put, being with you makes everything brighter, and I just want you to know how special you are to me.
+</p>
+
+<p>— Jawico pogi</p>
+
+</div>
+
+<button onclick="nextScreen(5)">Next</button>
+
+</div>
+
+
+
+<!-- SCREEN 5 LILY -->
+
+<div class="screen" id="screen5">
+
+<h1>LILY</h1>
+
+<div class="lilyLarge">
+
+<svg viewBox="0 0 200 300">
+
+<ellipse cx="100" cy="60" rx="25" ry="40" fill="#f5a3c7"/>
+<ellipse cx="60" cy="100" rx="25" ry="40" fill="#f5a3c7" transform="rotate(-40 60 100)"/>
+<ellipse cx="140" cy="100" rx="25" ry="40" fill="#f5a3c7" transform="rotate(40 140 100)"/>
+<ellipse cx="80" cy="120" rx="25" ry="40" fill="#f9c1da"/>
+<ellipse cx="120" cy="120" rx="25" ry="40" fill="#f9c1da"/>
+
+<circle cx="100" cy="100" r="12" fill="gold"/>
+
+<rect x="95" y="120" width="10" height="120" fill="#2f8f5a"/>
+
+<ellipse cx="70" cy="180" rx="30" ry="12" fill="#48b179" transform="rotate(-30 70 180)"/>
+<ellipse cx="130" cy="210" rx="30" ry="12" fill="#48b179" transform="rotate(30 130 210)"/>
+
+</svg>
+
+</div>
+
+<div class="meaning">
+
+<p>Like a lily standing pure and strong, I dare you to love me as sincerely and beautifully as I feel for you. A lily may look soft and simple, but it stays strong no matter what. That’s how my feelings are for you—real, steady, and true. 
+I may not always show it perfectly, but what I feel is genuine.</p>
+
+
+</div>
+
+</div>
+
+
+
+<audio id="music" loop>
+<source src="Kalapastangan.mp3">
+</audio>
+
+
+
+<script>
+
+function nextScreen(num){
+
+let screens=document.querySelectorAll(".screen");
+
+screens.forEach(s=>s.classList.remove("active"));
+
+document.getElementById("screen"+num).classList.add("active");
+
+}
+
+function playMusic(){
+document.getElementById("music").play();
+}
+
+function openLetter(){
+document.getElementById("letter").style.display="block";
+}
+
+</script>
+
+
+</body>
+</html>
